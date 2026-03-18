@@ -1,0 +1,89 @@
+[project]
+name = "chatgpt-bots"
+version = "2.4.0"
+description = "Chatbot system supporting Slack and Discord platforms using OpenAI's Responses API"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "python-dotenv",
+    "discord.py",
+    "openai",
+    "slack_bolt",
+    "Pillow",
+    "requests",
+    "croniter",
+    "pytz",
+    "tiktoken>=0.5.0",
+    "concurrent-log-handler>=0.9.28",
+    "aiosqlite>=0.19.0",
+    "aiofiles>=23.0.0",
+    "aiohttp>=3.9.0",
+    "pypdf2>=3.0.0",
+    "pdfplumber>=0.9.0",
+    "python-docx>=0.8.11",
+    "openpyxl>=3.1.0",
+    "pandas>=2.0.0",
+    "python-magic>=0.4.27",
+    "tabulate>=0.9.0",
+    "pdf2image>=1.16.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.11.1",
+    "pytest-env>=0.8.2",
+    "coverage[toml]>=7.2.0",
+    "ruff",
+    "mypy",
+    "black",
+    "isort",
+]
+
+[project.scripts]
+slackbot = "slackbot:main"
+discordbot = "discordbot:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    ".",
+]
+include = [
+    "*.py",
+    "message_processor/",
+    "openai_client/",
+    "slack_client/",
+]
+exclude = [
+    "tests/",
+    "legacy/",
+    "streaming/",
+    "Docs/",
+    "scripts/",
+    "data/",
+    "logs/",
+]
+
+[tool.uv]
+publish-url = "https://nexus.datassential.com/repository/pypi-hosted/"
+
+[dependency-groups]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.11.1",
+    "pytest-env>=0.8.2",
+    "coverage[toml]>=7.2.0",
+    "ruff",
+    "mypy",
+    "black",
+    "isort",
+]
